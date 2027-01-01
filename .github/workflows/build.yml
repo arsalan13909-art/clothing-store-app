@@ -24,7 +24,11 @@ jobs:
           channel: 'stable'
 
       - name: Create Android project files
-        run: flutter create --org com.example --project-name clothing_store .
+        run: |
+          flutter create --org com.example --project-name clothing_store --platforms=android .
+          rm -f lib/main.dart
+          git checkout -- lib/main.dart 2>/dev/null || true
+        continue-on-error: false
 
       - name: Get dependencies
         run: flutter pub get
